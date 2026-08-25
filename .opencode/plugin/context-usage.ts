@@ -458,12 +458,12 @@ async function countTokens(content: string, model: TokenModel): Promise<number> 
 async function loadTiktokenEncoder(model: string) {
   if (tiktokenCache.has(model)) return tiktokenCache.get(model)
   const mod = await loadTiktokenModule()
-  const { encoding_for_model, get_encoding } = mod
+  const { encodingForModel, getEncoding } = mod
   let encoder
   try {
-    encoder = encoding_for_model(model)
+    encoder = encodingForModel(model)
   } catch {
-    encoder = get_encoding("cl100k_base")
+    encoder = getEncoding("cl100k_base")
   }
   tiktokenCache.set(model, encoder)
   return encoder
