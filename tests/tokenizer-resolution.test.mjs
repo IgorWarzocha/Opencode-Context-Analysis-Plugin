@@ -87,6 +87,18 @@ test("suggests closest tokenizer alias for similar model IDs", async () => {
   assert.equal(model.spec.hub, "Xenova/claude-mock")
 })
 
+test("resolves z.ai coding plan GLM models via provider default", async () => {
+  const model = await resolveTokenModel([
+    {
+      info: { role: "assistant", modelID: "glm-5.2-highspeed", providerID: "zai-coding-plan" },
+      parts: [],
+    },
+  ])
+
+  assert.equal(model.spec.kind, "transformers")
+  assert.equal(model.spec.hub, "zai-org/GLM-4.6")
+})
+
 test("throws a descriptive error when no tokenizer is available", async () => {
   await assert.rejects(
     async () =>

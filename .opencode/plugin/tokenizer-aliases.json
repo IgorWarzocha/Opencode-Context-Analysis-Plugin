@@ -25,13 +25,26 @@
     "mistral-small": "Xenova/mistral-tokenizer-v3",
     "mistral-nemo": "Xenova/Mistral-Nemo-Instruct-Tokenizer",
     "devstral-small": "Xenova/Mistral-Nemo-Instruct-Tokenizer",
-    "codestral": "Xenova/mistral-tokenizer-v3"
+    "codestral": "Xenova/mistral-tokenizer-v3",
+    "glm-5.3": "zai-org/GLM-4.6",
+    "glm-5.2": "zai-org/GLM-4.6",
+    "glm-5.2-highspeed": "zai-org/GLM-4.6",
+    "glm-5.1": "zai-org/GLM-4.6",
+    "glm-5": "zai-org/GLM-4.6",
+    "glm-4.7": "zai-org/GLM-4.6",
+    "glm-4.6": "zai-org/GLM-4.6",
+    "glm-4.5": "zai-org/GLM-4.6",
+    "glm-4": "zai-org/GLM-4.6"
   },
   "providers": {
     "anthropic": "Xenova/claude-tokenizer",
     "meta": "Xenova/Meta-Llama-3.1-Tokenizer",
     "mistral": "Xenova/mistral-tokenizer-v3",
     "deepseek": "deepseek-ai/DeepSeek-V3",
-    "google": "google/gemma-2-9b-it"
+    "google": "google/gemma-2-9b-it",
+    "zai-coding-plan": "zai-org/GLM-4.6",
+    "zai": "zai-org/GLM-4.6",
+    "z-ai": "zai-org/GLM-4.6",
+    "bigmodel": "zai-org/GLM-4.6"
   }
 }
