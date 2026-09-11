@@ -72,26 +72,28 @@ Want `/context` available everywhere? Copy the plugin to your global OpenCode co
    git clone https://github.com/IgorWarzocha/Opencode-Context-Analysis-Plugin.git
    ```
 
-2. **Copy .opencode folder to global config location**
+2. **Copy the plugin and command folders into the global config directory**
    ```bash
-   cp -r Opencode-Context-Analysis-Plugin/.opencode ~/.config/opencode/
+   mkdir -p ~/.config/opencode
+   cp -r Opencode-Context-Analysis-Plugin/.opencode/. ~/.config/opencode/
    ```
+   This installs `~/.config/opencode/plugin/context-usage.ts` and `~/.config/opencode/command/context.md`.
+
+   > **Important**: Do **not** copy the `.opencode` folder itself (i.e. avoid ending up with `~/.config/opencode/.opencode/`). OpenCode never scans that directory — it only auto-discovers `plugin/` and `command/` folders directly inside `~/.config/opencode/`. Copying the folder as-is is why a global install silently fails to load.
 
 3. **Restart OpenCode** - `/context` will work in any project
 
-**Note**: Creates `~/.config/opencode/` if it doesn't exist.
-
 ### Installation Summary
 
-| Method      | Scope          | Location                        | Use Case                          |
-| ----------- | -------------- | ------------------------------- | --------------------------------- |
-| **Project** | Single project | `your-project/.opencode/`       | Project-specific context analysis |
-| **Global**  | All projects   | `~/.config/opencode/.opencode/` | Universal access across projects  |
+| Method      | Scope          | Location                                                    | Use Case                          |
+| ----------- | -------------- | ----------------------------------------------------------- | --------------------------------- |
+| **Project** | Single project | `your-project/.opencode/`                                    | Project-specific context analysis |
+| **Global**  | All projects   | `~/.config/opencode/plugin/` + `~/.config/opencode/command/` | Universal access across projects  |
 
 ### Troubleshooting
 
-**Plugin not loading**: Check that `.opencode/plugin/context-usage.ts` exists
-**Command not found**: Make sure you copied the `.opencode` folder to your project root
+**Plugin not loading**: Check that `.opencode/plugin/context-usage.ts` exists (project install) or `~/.config/opencode/plugin/context-usage.ts` (global install)
+**Command not found**: Make sure you copied the `.opencode` folder to your project root — or its **contents** into `~/.config/opencode/` for a global install (not the folder itself)
 **Git clone failed**: Check your internet connection and GitHub access
 
 ## 📖 Usage Guide
@@ -147,10 +149,13 @@ Want `/context` available everywhere? Copy the plugin to your global OpenCode co
 ### Manual Installation (Advanced)
 
 If you prefer to set things up yourself:
-1. Clone the plugin and copy `.opencode` directory to your OpenCode project
+1. Clone the plugin and copy `.opencode` directory to your OpenCode project (or its contents into `~/.config/opencode/` for a global install)
 2. Install tokenizer dependencies manually:
    ```bash
+   # Project install
    npm install js-tiktoken@latest @huggingface/transformers@^3.3.3 --prefix .opencode/plugin/vendor
+   # Global install
+   npm install js-tiktoken@latest @huggingface/transformers@^3.3.3 --prefix ~/.config/opencode/plugin/vendor
    ```
 
 ## 🛠️ Development
